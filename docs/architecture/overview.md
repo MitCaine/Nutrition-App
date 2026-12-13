@@ -49,7 +49,8 @@ screen and navigation
 | Native camera boundary | Back-camera lens selection used by guided nutrition capture | `src/native/camera`, `src/features/ocr/components/NutritionCameraCapture.tsx` |
 | Native OCR boundary | Typed wrapper over Swift recognition and best-effort image-quality inspection | `src/native/ocr`, `modules/nutrition-ocr` |
 
-TanStack Query owns authority-scoped in-process application-state caching. Authority changes retire
+TanStack Query owns authority-scoped in-process application-state caching (30-second freshness,
+one retry; see [offline and caching behavior](../features/ocr-search-and-offline.md#offline-and-caching-behavior)). Authority changes retire
 the old Query client and recovery bootstrap before the new runtime becomes usable. Zod validates
 important runtime boundaries, particularly OCR and Food source contracts. React Hook Form and
 feature-specific models own draft input. Each selected runtime remains the sole authority for
@@ -77,26 +78,11 @@ The [feature guides](../features/foods-and-nutrition.md) explain these in user t
 
 ### Complete and bounded History
 
-Complete persistence is keyed by owner and authoritative Daily Log calendar date. It is created only
-by an explicit user assertion on a non-empty date; migration, Log presence, nutrient values, older
-transfer formats, and unconfirmed dates never infer it. Nutrition-changing Log mutations clear
-Complete for the affected date or dates inside the same authoritative transaction. Metadata-only or
-exact snapshot-preserving edits may preserve it, and later source Food/Recipe edits do not rewrite
-historical snapshots or their Complete state.
-
-History remains a read operation inside the Daily Logs capability. Local SQLite or remote
-FastAPI/PostgreSQL—whichever authority was selected at bootstrap—returns one bounded inclusive
-range of immutable daily evidence, Complete metadata, and earliest-log bounds. The evidence contract
-accepts at most 30 calendar dates and preserves gaps, explicit zero, estimated contribution,
-numeric-plus-unknown contribution, and unknown-only unavailability. Product presentation uses 7-
-and 30-day ranges ending yesterday.
-
-Authority-specific code retrieves equivalent daily evidence;
-`apps/mobile/src/features/history/historyProjection.ts` is the shared projection authority for
-Complete-day/Logged-day averages,
-nutrient-specific usable-day counts, exact-decimal division, chart gaps, and grouped rows. Current
-Targets remain a separate presentation lens. History adds no fallback, synchronization, dual read,
-mixed-authority result, historical target stream, or separate persistent cache authority.
+Complete state and the bounded History projection are defined in
+[design decisions](decisions.md#complete-is-explicit-date-owned-state). In code, History is a read
+inside the Daily Logs capability; the selected authority returns at most 30 dates of immutable
+evidence, and `apps/mobile/src/features/history/historyProjection.ts` computes averages, gaps and
+grouped rows from it.
 
 ### Local SQLite
 

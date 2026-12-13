@@ -144,7 +144,7 @@ sequenceDiagram
 ```
 
 The personal USDA API key is stored on the device and resolved at request time; no shared secret is
-embedded in the app. The parked backend has its own server-side USDA integration that does the same
+embedded in the app. It is sent in the `X-Api-Key` header, never in the request URL. The parked backend has its own server-side USDA integration that does the same
 thing with a backend credential.
 Both paths normalize variable upstream payloads into the same stable nutrient/serving/source
 semantics.

@@ -13,8 +13,11 @@ whole process.
      or `npm update <package>` for a transitive one. If the patched version is outside the
      parent's semver range, add an entry under `overrides` in `apps/mobile/package.json`.
    - Backend (parked): update the pin in `apps/backend/requirements-dev.lock`.
-3. Let CI run. Merge when it is green. Close duplicate PRs.
-4. If the change touches Expo, React Native or a native module, also run the
+3. Check the fix is complete: `cd apps/mobile && npm audit` and `npm ls <package> --all`. A
+   Dependabot PR can bump only the root copy and leave a nested vulnerable one (glob/minimatch did
+   this); if so, fix it on your own branch and close the Dependabot PR as superseded.
+4. Let CI run. Merge when it is green. Close duplicate PRs.
+5. If the change touches Expo, React Native or a native module, also run the
    **iOS native build** workflow from the Actions tab, then reinstall on the phone (below).
 
 Major-version upgrades (Expo SDK, React Native, TypeScript, Jest, Zod) are not routine. Do them on
@@ -62,6 +65,10 @@ npm test
 ```bash
 ./scripts/run-backend-baseline.sh
 ```
+
+On Windows, `iosBuildWorkarounds.test.ts` fails locally because of CRLF line endings; it passes in
+CI. A full Jest run on a busy machine can also time out a few slow UI suites; rerun those files on
+their own before treating them as real failures.
 
 ## Installing on the iPhone
 
