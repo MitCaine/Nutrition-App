@@ -1,5 +1,5 @@
 import { useMemo, useRef } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View, type HostInstance } from "react-native";
 import { useAppTheme } from "../../../app/theme/AppTheme";
 import { AccessiblePressable } from "../../../shared/accessibility/AccessiblePressable";
 import {
@@ -29,7 +29,7 @@ type Props = {
 
 export function UsdaPreviewScreen({ fdcId, onBack, onImported }: Props) {
   const theme = useAppTheme(); const styles = useMemo(() => createStyles(theme), [theme]);
-  const headingRef = useRef<Text>(null);
+  const headingRef = useRef<HostInstance>(null);
   const announce = useAccessibilityAnnouncement();
   const preview = useUsdaPreview(fdcId);
   const importer = useUsdaImport();

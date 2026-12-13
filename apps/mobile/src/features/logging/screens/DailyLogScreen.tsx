@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
-import { ScrollView, StyleSheet, Text, View, type NativeSyntheticEvent, type TextLayoutEventData } from "react-native";
+import { ScrollView, StyleSheet, Text, View, type ScrollViewInstance, type HostInstance, type TextLayoutEvent } from "react-native";
 import type { QueryClient } from "@tanstack/react-query";
 
 import {
@@ -283,11 +283,11 @@ export function DailyLogScreen({ date, setDate, legacyFuture = false, onAddFood,
     || unresolvedNutritionForDate;
   const foodNames = new Map((foods.data ?? []).map((food) => [food.id, food.name]));
   const groups = groupDailyLogs(logs.data ?? []);
-  const scrollRef = useRef<ScrollView>(null);
-  const screenHeadingRef = useRef<Text>(null);
-  const dateHeadingRef = useRef<Text>(null);
-  const datePickerTriggerRef = useRef<View>(null);
-  const emptyStateRef = useRef<Text>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
+  const screenHeadingRef = useRef<HostInstance>(null);
+  const dateHeadingRef = useRef<HostInstance>(null);
+  const datePickerTriggerRef = useRef<HostInstance>(null);
+  const emptyStateRef = useRef<HostInstance>(null);
   const entryRefs = useRef(new Map<string, AccessibilityFocusTarget>());
   const deleteTriggerRefs = useRef(new Map<string, AccessibilityFocusTarget>());
   const actionRefs = useRef(new Map<string, AccessibilityFocusTarget>());
@@ -1219,7 +1219,7 @@ function RecoveryPanel({
   const [actionError, setActionError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const announce = useAccessibilityAnnouncement();
-  const panelHeadingRef = useRef<Text>(null);
+  const panelHeadingRef = useRef<HostInstance>(null);
   const recordRefs = useRef(new Map<string, AccessibilityFocusTarget>());
   const presenceAnnounced = useRef(false);
   const pendingRecoveryFocus = useRef<CancelAccessibilityFocus | null>(null);
@@ -1547,10 +1547,10 @@ function DailyLogEntryCard({
   moveOnly?: boolean;
   showLoggedDate: boolean;
   showMealLabel: boolean;
-  summaryRef?: (target: Text | null) => void;
-  deleteTriggerRef?: (target: View | null) => void;
-  editTriggerRef?: (target: View | null) => void;
-  moveTriggerRef?: (target: View | null) => void;
+  summaryRef?: (target: HostInstance | null) => void;
+  deleteTriggerRef?: (target: HostInstance | null) => void;
+  editTriggerRef?: (target: HostInstance | null) => void;
+  moveTriggerRef?: (target: HostInstance | null) => void;
 }) {
   const theme = useAppTheme();
   const styles = useMemo(() => createStyles(theme), [theme]);
@@ -1605,7 +1605,7 @@ function DailyLogEntryCard({
           <Text
             accessible={false}
             importantForAccessibility="no-hide-descendants"
-            onTextLayout={(event: NativeSyntheticEvent<TextLayoutEventData>) => setNoteTruncated(event.nativeEvent.lines.length > 2)}
+            onTextLayout={(event: TextLayoutEvent) => setNoteTruncated(event.nativeEvent.lines.length > 2)}
             pointerEvents="none"
             style={[styles.noteText, styles.noteMeasure]}
             testID={`note-measure-${log.id}`}

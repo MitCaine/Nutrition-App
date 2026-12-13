@@ -1,4 +1,4 @@
-import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View, type HostInstance } from "react-native";
 import { useContext, useMemo, useRef, useState } from "react";
 import { useAppTheme } from "../../../app/theme/AppTheme";
 
@@ -455,7 +455,7 @@ function RecipeServingPicker({
 }) {
   const theme = useAppTheme();
   const styles = useMemo(() => createStyles(theme), [theme]);
-  const triggerRef = useRef<View>(null);
+  const triggerRef = useRef<HostInstance>(null);
   const [visible, setVisible] = useState(false);
 
   const selected = servings.find((serving) => serving.id === value);

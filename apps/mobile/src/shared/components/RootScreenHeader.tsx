@@ -1,6 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useMemo, useRef, type RefObject } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View, type HostInstance } from "react-native";
 
 import { useAppTheme } from "../../app/theme/AppTheme";
 import { AccessiblePressable } from "../accessibility/AccessiblePressable";
@@ -20,7 +20,7 @@ type Props = {
   title: (typeof ROOT_SCREEN_TITLES)[keyof typeof ROOT_SCREEN_TITLES];
   onOpenSettings: () => void;
   action?: RootScreenHeaderAction;
-  headingRef?: RefObject<Text | null>;
+  headingRef?: RefObject<HostInstance | null>;
   autoFocus?: boolean;
 };
 
@@ -33,7 +33,7 @@ export function RootScreenHeader({
 }: Props) {
   const theme = useAppTheme();
   const styles = useMemo(() => createStyles(theme), [theme]);
-  const internalHeadingRef = useRef<Text>(null);
+  const internalHeadingRef = useRef<HostInstance>(null);
   const resolvedHeadingRef = headingRef ?? internalHeadingRef;
   useAccessibilityScreenFocus({ active: autoFocus, routeKey: title, targetRef: resolvedHeadingRef });
   return (

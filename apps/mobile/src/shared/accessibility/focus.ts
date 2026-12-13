@@ -28,7 +28,7 @@ const nativeDriver: AccessibilityFocusDriver = {
     if (typeof target === "number") return target;
     if (typeof findNodeHandle !== "function") return null;
     try {
-      return findNodeHandle(target as never);
+      return findNodeHandle(target as never) ?? null;
     } catch {
       // A target can disappear during the same commit that cancels its modal
       // or collection lifecycle. Treat it as unavailable instead of leaking

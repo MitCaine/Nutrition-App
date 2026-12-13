@@ -8,15 +8,14 @@ import {
   Text,
   View,
   type StyleProp,
-  type TextStyle,
-} from "react-native";
+  type TextStyle,type HostInstance } from "react-native";
 
 import { useAppTheme } from "../../app/theme/AppTheme";
 import { AccessiblePressable } from "../accessibility/AccessiblePressable";
 
 type RouteScreenHeaderProps = {
   title: string;
-  titleRef?: RefObject<Text | null>;
+  titleRef?: RefObject<HostInstance | null>;
   titleStyle?: StyleProp<TextStyle>;
   leading?: ReactNode;
   trailing?: ReactNode;

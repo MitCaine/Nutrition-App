@@ -9,8 +9,7 @@ import {
   type ModalProps,
   type StyleProp,
   type TextStyle,
-  type ViewStyle,
-} from "react-native";
+  type ViewStyle,type HostInstance } from "react-native";
 
 import {
   firstAvailableAccessibilityTarget,
@@ -68,7 +67,7 @@ export function AccessibleModal({
   dismissOnBackdropPress = false,
   headerAction,
 }: Props) {
-  const headingRef = useRef<Text>(null);
+  const headingRef = useRef<HostInstance>(null);
   const visibleRef = useRef(visible);
   const presented = useRef(false);
   const pendingEntryFocus = useRef<CancelAccessibilityFocus | null>(null);

@@ -1,5 +1,5 @@
 import { forwardRef, useId, useMemo, type ReactNode } from "react";
-import { StyleSheet, Text, TextInput, View, type StyleProp, type TextInputProps, type TextStyle, type ViewStyle } from "react-native";
+import { StyleSheet, Text, TextInput, View, type StyleProp, type TextInputProps, type TextStyle, type ViewStyle, type TextInputInstance } from "react-native";
 
 import { useAppTheme } from "../../app/theme/AppTheme";
 
@@ -19,7 +19,7 @@ type Props = Omit<TextInputProps, "style" | "value" | "onChangeText"> & {
 };
 
 /** Compact, accessible amount/unit presentation shared by Food nutrient editors. */
-export const NutrientAmountRow = forwardRef<TextInput, Props>(function NutrientAmountRow(
+export const NutrientAmountRow = forwardRef<TextInputInstance, Props>(function NutrientAmountRow(
   {
     label,
     validationTarget,

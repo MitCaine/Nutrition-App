@@ -2,7 +2,7 @@ import { Camera } from "expo-camera";
 import * as FileSystem from "expo-file-system/legacy";
 import * as ImagePicker from "expo-image-picker";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, Linking, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Linking, StyleSheet, Text, View, type HostInstance } from "react-native";
 
 import { useAppTheme } from "../../../app/theme/AppTheme";
 import {
@@ -72,9 +72,9 @@ export function NutritionScanScreen({
   const cameraWasAutomaticRetake = useRef(false);
   const cameraSelection = useRef<OcrImageSelection | null>(null);
   const retakeCancelFocusRef = useRef<CancelAccessibilityFocus | null>(null);
-  const headingRef = useRef<Text>(null);
-  const qualityHeadingRef = useRef<Text>(null);
-  const errorRef = useRef<Text>(null);
+  const headingRef = useRef<HostInstance>(null);
+  const qualityHeadingRef = useRef<HostInstance>(null);
+  const errorRef = useRef<HostInstance>(null);
   const announce = useAccessibilityAnnouncement();
 
   useAccessibilityScreenFocus({

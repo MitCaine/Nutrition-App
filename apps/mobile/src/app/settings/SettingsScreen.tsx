@@ -1,6 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View, type HostInstance } from "react-native";
 
 import { useAppTheme } from "../theme/AppTheme";
 import { AccessiblePressable } from "../../shared/accessibility/AccessiblePressable";
@@ -50,9 +50,9 @@ export function SettingsScreen({
   const previewChange = usePreviewCalendarTimeZoneChange();
   const confirmChange = useConfirmCalendarTimeZoneChange();
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
-  const settingsHeadingRef = useRef<Text>(null);
-  const calendarStatusRef = useRef<Text>(null);
-  const reviewHeadingRef = useRef<Text>(null);
+  const settingsHeadingRef = useRef<HostInstance>(null);
+  const calendarStatusRef = useRef<HostInstance>(null);
+  const reviewHeadingRef = useRef<HostInstance>(null);
   const reviewRequestedRef = useRef(false);
   const proposedTimeZone = deviceTimeZone();
   const isEstablished = calendar.data?.is_established === true;

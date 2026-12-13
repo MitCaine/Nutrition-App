@@ -15,7 +15,7 @@ function ThemedApp() {
   const theme = useAppTheme();
   return (
     <>
-      <StatusBar barStyle={statusBarStyle(theme)} backgroundColor={theme.colors.background} />
+      <StatusBar barStyle={statusBarStyle(theme)} />
       <AppNavigator />
     </>
   );

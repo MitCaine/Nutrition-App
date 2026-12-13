@@ -1,5 +1,5 @@
 import { useMemo, useRef } from "react";
-import { StyleSheet, Text, View, type View as NativeView } from "react-native";
+import { StyleSheet, Text, View, type HostInstance } from "react-native";
 
 import { useAppTheme } from "../../app/theme/AppTheme";
 import { AccessibleModal } from "../accessibility/AccessibleModal";
@@ -16,7 +16,7 @@ export function UnsavedDraftDialog({
 }) {
   const theme = useAppTheme();
   const styles = useMemo(() => createStyles(theme), [theme]);
-  const stayRef = useRef<NativeView>(null);
+  const stayRef = useRef<HostInstance>(null);
 
   return (
     <AccessibleModal

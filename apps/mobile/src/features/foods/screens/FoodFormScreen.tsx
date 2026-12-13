@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { KeyboardAvoidingView, Platform, StyleSheet, Text, View } from "react-native";
+import { KeyboardAvoidingView, Platform, StyleSheet, Text, View, type HostInstance } from "react-native";
 
 import { KeyboardSafeScrollView, type KeyboardSafeScrollViewHandle } from "../../../shared/forms/KeyboardSafeScrollView";
 import { LabeledField } from "../../../shared/forms/LabeledField";
@@ -72,8 +72,8 @@ export function FoodFormScreen({
   const [saveError, setSaveError] = useState<string | null>(null);
   const createIntentRef = useRef<CreateIntent | null>(null);
   const scrollRef = useRef<KeyboardSafeScrollViewHandle>(null);
-  const headingRef = useRef<Text>(null);
-  const saveErrorRef = useRef<Text>(null);
+  const headingRef = useRef<HostInstance>(null);
+  const saveErrorRef = useRef<HostInstance>(null);
   const announceValidation = useAccessibilityAnnouncement();
   const nutrientDefinitions = useMemo(
     () => [...(nutrientQuery.data ?? [])].sort((a, b) => a.display_order - b.display_order),

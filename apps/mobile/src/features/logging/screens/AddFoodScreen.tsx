@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, type ReactNode } from "react";
-import { Platform, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Platform, ScrollView, StyleSheet, Text, TextInput, View, type ScrollViewInstance } from "react-native";
 
 import { useAppTheme } from "../../../app/theme/AppTheme";
 import { RootScreenHeader } from "../../../shared/components/RootScreenHeader";
@@ -96,7 +96,7 @@ export function usdaDiscoveryReadState(
 export function AddFoodScreen({ flow, mutationEnabled, onCancel, onOpenSettings, onSelectFood, onRepeatRecentEntry, onSelectUsdaFood, onCreateCustomFood, onScanNutritionLabel, onQueryChange, onScrollSessionChange }: Props) {
   const theme = useAppTheme();
   const styles = useMemo(() => createStyles(theme), [theme]);
-  const resultsRef = useRef<ScrollView>(null);
+  const resultsRef = useRef<ScrollViewInstance>(null);
   const restoredRef = useRef(false);
   const entries = dailyLogReadState(useDailyLogs(flow.originatingDate));
   const recentEntries = discoveryReadState(useRecentEntries());
