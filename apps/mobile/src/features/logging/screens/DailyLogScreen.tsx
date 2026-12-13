@@ -237,6 +237,8 @@ export function DailyLogScreen({ date, setDate, legacyFuture = false, onAddFood,
   const recovery = useLogMutationRecoveryJournal(runtime.authority);
   const provisionalTimeZone = deviceTimeZone();
   const today = calendarToday(calendar.data, provisionalTimeZone, clock);
+  const todayInputsRef = useRef({ calendarData: calendar.data, timeZone: provisionalTimeZone });
+  todayInputsRef.current = { calendarData: calendar.data, timeZone: provisionalTimeZone };
   const dateClassification = classifyCalendarDate(date, today);
   const selectedCalendarRevision = calendarRevision(calendar.data);
   const mutationsEnabled = calendarMutationsEnabled(calendar.data)
@@ -295,7 +297,17 @@ export function DailyLogScreen({ date, setDate, legacyFuture = false, onAddFood,
   const pendingCleanupCompletionFocus = useRef(false);
   const restoredRef = useRef(false);
   useEffect(() => {
-    const timer = setInterval(() => setClock(new Date()), 60_000);
+    // Tick every minute, but only re-render when the calendar date changes;
+    // returning the previous Date keeps React from re-rendering the screen.
+    const timer = setInterval(() => {
+      const now = new Date();
+      setClock((previous) => {
+        const { calendarData, timeZone } = todayInputsRef.current;
+        return calendarToday(calendarData, timeZone, previous) === calendarToday(calendarData, timeZone, now)
+          ? previous
+          : now;
+      });
+    }, 60_000);
     return () => clearInterval(timer);
   }, []);
   useEffect(() => {

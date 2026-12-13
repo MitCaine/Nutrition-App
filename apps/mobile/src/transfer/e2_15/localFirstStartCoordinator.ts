@@ -5,11 +5,7 @@ import {
   bootstrapOpenedLocalRuntimeFoundation,
   type OpenLocalRuntimeHandle,
 } from "../../runtime/local/localRuntimeFoundation";
-import {
-  importPersonalTransfer,
-  type TransferImportOptions,
-  type TransferImportResult,
-} from "./transferImporter";
+import type { TransferImportOptions, TransferImportResult } from "./transferImporter";
 
 export type LocalFirstStartState = "requires_decision" | "existing_data";
 
@@ -60,7 +56,14 @@ const defaults: LocalFirstStartDependencies = {
       },
     });
   },
-  importTransfer: importPersonalTransfer,
+  // The importer and its ~500 KB of transfer contracts/schemas are only needed
+  // when the user actually imports a backend export, so load them on demand
+  // instead of on every local start.
+  importTransfer: (database, document, options) => {
+    const { importPersonalTransfer } = require("./transferImporter") as
+        typeof import("./transferImporter");
+    return importPersonalTransfer(database, document, options);
+  },
 };
 
 async function hasApplicationData(handle: NutritionDatabaseHandle): Promise<boolean> {

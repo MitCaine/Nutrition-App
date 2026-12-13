@@ -32,9 +32,6 @@ purpose, one at a time, and test them on the phone.
   fingerprint's `^10.2.6` request onto it. Remove the override once that caller asks for a patched
   version itself.
 - `glob` 14.0.6 is pinned at the root; Expo's callers request `^14.0.3`, which it satisfies.
-- Three overrides no longer match anything and can be deleted in a future dependency PR:
-  `glob@^13.0.0`, `@expo/cli` → `zod` (Expo CLI no longer depends on Zod), and `xcode` → `uuid`
-  (xcode 4 dropped its uuid dependency).
 - Jest 29 still installs its own `glob` 7 / `minimatch` 3 copies; that only goes away with a Jest
   major upgrade. Dependabot alert #57 for that `glob` 7 was dismissed: the advisory's code path only
   exists in glob 9+.
@@ -66,9 +63,10 @@ npm test
 ./scripts/run-backend-baseline.sh
 ```
 
-On Windows, `iosBuildWorkarounds.test.ts` fails locally because of CRLF line endings; it passes in
-CI. A full Jest run on a busy machine can also time out a few slow UI suites; rerun those files on
-their own before treating them as real failures.
+`iosBuildWorkarounds.test.ts` runs the generated Podfile with Ruby. It is skipped locally when Ruby
+isn't installed (typical on Windows) and always runs in CI. Local Jest runs use half the CPU cores
+(`jest.maxWorkers` in `package.json`) so slow UI suites don't time out; CI runs `--runInBand`.
+`.gitattributes` keeps text files LF on every OS.
 
 ## Installing on the iPhone
 

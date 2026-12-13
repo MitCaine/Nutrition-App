@@ -61,18 +61,12 @@
     ],
     "setupFilesAfterEnv": [
       "<rootDir>/config/jestReactNativeCompat.cjs"
-    ]
+    ],
+    "maxWorkers": "50%"
   },
   "overrides": {
-    "xcode": {
-      "uuid": "11.1.1"
-    },
-    "@expo/cli": {
-      "zod": "$zod"
-    },
     "deepmerge@4.3.1": "$deepmerge",
     "minimatch@10.2.6": "$minimatch",
-    "glob@^13.0.0": "$glob",
     "css-what": "8.1.0"
   }
 }
