@@ -139,7 +139,11 @@ remote mode requires its API. Neither mode silently falls back to the other.
 | Local backup export/restore | Available only for the local SQLite authority; user-selected file/share destinations are external to the runtime |
 | Retry after uncertain response | Safe for covered creates through payload-bound request IDs |
 
-TanStack Query's provider currently uses its normal in-memory `QueryClient`; no durable query-cache
+TanStack Query's provider uses an in-memory `QueryClient` with a 30-second `staleTime` and one
+retry (`QUERY_CLIENT_DEFAULTS` in `src/app/providers/AppProviders.tsx`). Mutation hooks invalidate
+the queries they affect, so a write shows up immediately; the freshness window only avoids
+re-reading unchanged data on every screen visit. A new mutation path must invalidate its affected
+query keys, or other screens can show its old data for up to 30 seconds. No durable query-cache
 persister is installed. Closing or evicting the app can discard in-process query data, but
 local-mode committed nutrition remains in SQLite. Screens show bounded errors and explicit retry
 rather than mixing authorities or presenting an uncommitted write as committed.
@@ -157,7 +161,8 @@ Settings. It is deliberately scoped to the local SQLite authority.
 
 `createLocalBackupArtifact()` opens a maintenance connection to the active application database and
 uses SQLite's backup API to create one coherent database snapshot. The exported artifact is made
-standalone, marked with the Nutrition App backup application ID/format version, and validated before
+standalone, marked with the Nutrition App backup application ID/format version, compacted with
+`VACUUM` (the export copy only, never the live database), and validated before
 it is offered through the system share sheet. Temporary export artifacts are deleted after the
 share workflow. USDA credentials and other secrets are not part of the application SQLite backup.
 

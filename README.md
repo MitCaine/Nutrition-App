@@ -37,7 +37,7 @@ See the **[maintenance guide](docs/maintenance.md)**.
 | --- | --- |
 | `apps/mobile` | The iPhone app |
 | `apps/backend` | Parked FastAPI/PostgreSQL remote runtime (not used by the app) |
-| `packages/shared-contracts` | Small shared contract references |
+| `packages/shared-contracts` | JSON contracts for the one-time PostgreSQL-to-SQLite transfer |
 | `engineering/` | DRI reference-data generator and source data for nutrition targets |
 | `docs/` | [Maintenance](docs/maintenance.md), architecture, feature guides, parked backend docs |
 | `scripts/` | Backend test runner and local backend start/stop |
