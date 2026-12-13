@@ -33,7 +33,10 @@ purpose, one at a time, and test them on the phone.
   `glob@^13.0.0`, `@expo/cli` → `zod` (Expo CLI no longer depends on Zod), and `xcode` → `uuid`
   (xcode 4 dropped its uuid dependency).
 - Jest 29 still installs its own `glob` 7 / `minimatch` 3 copies; that only goes away with a Jest
-  major upgrade.
+  major upgrade. Dependabot alert #57 for that `glob` 7 was dismissed: the advisory's code path only
+  exists in glob 9+.
+- `css-what` is overridden to 8.1.0 for `react-native-svg` → `css-select` 5 (which asks for `^6.1.0`).
+  The app doesn't use `SvgCss`. Remove the override once `css-select` accepts a patched version.
 
 ## CI
 
