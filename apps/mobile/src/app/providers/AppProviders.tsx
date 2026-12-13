@@ -14,11 +14,20 @@ function LogMutationRecoveryBootstrap({ runtime }: { runtime: NutritionRuntime }
   return null;
 }
 
+/**
+ * Data comes from on-device SQLite and every mutation hook invalidates the
+ * queries it affects, so a short freshness window avoids re-reading unchanged
+ * data on every screen visit. Local reads rarely fail transiently, so retry once.
+ */
+export const QUERY_CLIENT_DEFAULTS = {
+  queries: { staleTime: 30_000, retry: 1 },
+} as const;
+
 function AuthorityScopedProviders({
   children,
   runtime,
 }: PropsWithChildren<{ runtime: NutritionRuntime }>) {
-  const [queryClient] = useState(() => new QueryClient());
+  const [queryClient] = useState(() => new QueryClient({ defaultOptions: QUERY_CLIENT_DEFAULTS }));
   useEffect(() => () => queryClient.clear(), [queryClient]);
   return (
     <NutritionRuntimeProvider runtime={runtime}>

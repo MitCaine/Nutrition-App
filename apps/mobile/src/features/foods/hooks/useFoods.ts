@@ -68,6 +68,8 @@ export function useFoodMutations() {
   const invalidateAfterDelete = (result: FoodDeleteResult) => {
     queryClient.removeQueries({ queryKey: ["foods", result.food_id] });
     invalidateFoodDiscoveryCaches(queryClient);
+    // Daily Log rows show whether their source Food is still available.
+    queryClient.invalidateQueries({ queryKey: ["logs"] });
     queryClient.invalidateQueries({ queryKey: ["recipes"] });
     for (const recipe of result.affected_recipes) {
       queryClient.invalidateQueries({ queryKey: ["recipes", recipe.recipe_id] });

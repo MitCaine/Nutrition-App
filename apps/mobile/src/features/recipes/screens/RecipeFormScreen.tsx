@@ -1,5 +1,5 @@
 import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
-import { useMemo, useRef, useState } from "react";
+import { useContext, useMemo, useRef, useState } from "react";
 import { useAppTheme } from "../../../app/theme/AppTheme";
 
 import { KeyboardSafeScrollView } from "../../../shared/forms/KeyboardSafeScrollView";
@@ -10,7 +10,9 @@ import {
   RouteHeaderAction,
   RouteScreenHeader,
 } from "../../../shared/components/RouteScreenHeader";
+import { QueryClientContext } from "@tanstack/react-query";
 import { useRecipeMutations } from "../hooks/useRecipes";
+import { invalidateFoodDiscoveryCaches } from "../../foods/hooks/useFoods";
 import type { ServingDefinition, ServingDefinitionInput } from "../../foods/api/types";
 import { ServingUnitPicker } from "../../foods/components/ServingUnitPicker";
 import { generatedAmountLabel, normalizedAmountUnit } from "../../foods/utils/amountForm";
@@ -69,6 +71,8 @@ export function RecipeFormScreen({
   const theme = useAppTheme();
   const styles = useMemo(() => createStyles(theme), [theme]);
   const mutations = useRecipeMutations();
+  // Optional so the form can render in isolation; the app always provides one.
+  const queryClient = useContext(QueryClientContext);
   // Async handlers read the latest draft through this ref so edits made while
   // a request is in flight are not overwritten by a pre-await snapshot.
   const latestDraftRef = useRef(draft);
@@ -163,6 +167,7 @@ export function RecipeFormScreen({
         ...servingPayload,
         client_request_id: intent.requestId,
       });
+      if (queryClient) invalidateFoodDiscoveryCaches(queryClient);
       const serving = findCreatedServing(ingredient.food.serving_definitions, food.serving_definitions, servingPayload);
       updateIngredient(ingredient.localId, {
         food,
