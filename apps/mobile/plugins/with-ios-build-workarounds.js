@@ -114,6 +114,8 @@ const legacyExpoConstantsPathMarker =
 
 const brokenBundleScriptPattern =
   /`\\"\$NODE_BINARY\\" --print \\"require\('path'\)\.dirname\(require\.resolve\('react-native\/package\.json'\)\) \+ '\/scripts\/react-native-xcode\.sh'\\"`\\n\\n/g;
+const quotedBundleScriptPattern =
+  /\\"`\\"\$NODE_BINARY\\" --print \\"require\('path'\)\.dirname\(require\.resolve\('react-native\/package\.json'\)\) \+ '\/scripts\/react-native-xcode\.sh'\\"`\\"/;
 
 function insertBeforeExactlyOnce(contents, anchor, block, description) {
   const occurrences = contents.split(anchor).length - 1;
@@ -237,12 +239,28 @@ function withIosBundleScriptPathWorkaround(config) {
       }
 
       const contents = fs.readFileSync(projectFile, "utf8");
+      const updated = applyIosBundleScriptWorkaround(contents);
+      if (updated !== contents) {
+        fs.writeFileSync(projectFile, updated);
+      }
 
+      return dangerousConfig;
+    },
+  ]);
+}
+
+function applyIosBundleScriptWorkaround(contents) {
       if (contents.includes("REACT_NATIVE_XCODE_SCRIPT=")) {
-        return dangerousConfig;
+        return contents;
       }
 
       const matches = contents.match(brokenBundleScriptPattern) ?? [];
+
+      // Expo SDK 58+ templates already quote the command substitution
+      // ("`...`"), which is space-safe, so there is nothing to rewrite.
+      if (matches.length === 0 && quotedBundleScriptPattern.test(contents)) {
+        return contents;
+      }
 
       if (matches.length !== 1) {
         throw new Error(
@@ -253,14 +271,7 @@ function withIosBundleScriptPathWorkaround(config) {
       const fixed =
         'REACT_NATIVE_XCODE_SCRIPT=\\"$(\\"$NODE_BINARY\\" --print \\"require(\\\'path\\\').dirname(require.resolve(\\\'react-native/package.json\\\')) + \\\'/scripts/react-native-xcode.sh\\\'\\")\\"\\n/bin/sh \\"$REACT_NATIVE_XCODE_SCRIPT\\"\\n\\n';
 
-      fs.writeFileSync(
-        projectFile,
-        contents.replace(brokenBundleScriptPattern, fixed),
-      );
-
-      return dangerousConfig;
-    },
-  ]);
+      return contents.replace(brokenBundleScriptPattern, fixed);
 }
 
 module.exports = function withIosBuildWorkarounds(config) {
@@ -270,3 +281,4 @@ module.exports = function withIosBuildWorkarounds(config) {
 };
 
 module.exports.applyIosPodfileWorkarounds = applyIosPodfileWorkarounds;
+module.exports.applyIosBundleScriptWorkaround = applyIosBundleScriptWorkaround;
