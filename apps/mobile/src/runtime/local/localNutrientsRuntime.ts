@@ -5,7 +5,7 @@ import { NUTRIENT_CATALOG_BY_ID } from "../../shared/nutrition/catalog";
 import { SQLITE_NUTRIENT_SEED_ROWS } from "../../storage/sqlite/schema";
 import type { NutrientsRuntime } from "../NutritionRuntime";
 import { LocalRuntimeError } from "./localErrors";
-import { withLocalWriteTransaction } from "./localWriteCoordinator";
+import { withLocalOrderedRead, withLocalWriteTransaction } from "./localWriteCoordinator";
 
 type NutrientRow = Readonly<{
   id: string;
@@ -120,7 +120,14 @@ export class LocalNutrientsRuntime implements NutrientsRuntime {
   constructor(private readonly database: SQLiteDatabase) {}
 
   async list(): Promise<NutrientDefinition[]> {
-    return ensureLocalNutrientCatalog(this.database);
+    // Startup already seeds the catalog, so the common case is a plain read.
+    // Only fall back to the seeding write transaction when that read finds
+    // missing or drifted rows; the fallback still rejects real drift.
+    try {
+      return await withLocalOrderedRead(this.database, () => readAndValidateCatalog(this.database));
+    } catch {
+      return ensureLocalNutrientCatalog(this.database);
+    }
   }
 }
 

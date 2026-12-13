@@ -204,6 +204,14 @@ describe("E2-04 local identity, calendar, and nutrient foundations", () => {
     expect(foundation.identity.ownerId).not.toBe("00000000-0000-4000-8000-000000000001");
   });
 
+  test("lists a complete nutrient catalog without taking a write transaction", async () => {
+    const fake = new LocalSQLiteFake();
+    const foundation = await bootstrapLocalRuntimeFoundation(database(fake));
+    const before = fake.transactions;
+    await expect(foundation.nutrients.list()).resolves.toHaveLength(SQLITE_NUTRIENT_SEED_ROWS.length);
+    expect(fake.transactions).toBe(before);
+  });
+
   test("repairs a missing canonical seed but does not overwrite a changed row", async () => {
     const fake = new LocalSQLiteFake();
     const foundation = await bootstrapLocalRuntimeFoundation(database(fake));
