@@ -16,6 +16,12 @@ const { spawnSync } = require("node:child_process") as {
   ): { status: number | null; stdout: string; stderr: string };
 };
 
+// This test executes the rendered Podfile with Ruby. CI (and any Mac) has
+// Ruby; a Windows machine usually doesn't, so skip there instead of failing.
+// CI always runs it: a missing Ruby in CI still fails loudly.
+const rubyAvailable = spawnSync("ruby", ["-v"], { input: "", encoding: "utf8" }).status === 0;
+const rubyTest = rubyAvailable || process.env.CI ? test : test.skip;
+
 const { applyIosPodfileWorkarounds } = require(
   "../plugins/with-ios-build-workarounds",
 ) as {
@@ -33,7 +39,7 @@ const BASE_PODFILE = [
   "",
 ].join("\n");
 
-test("renders and executes whitespace-safe CocoaPods path workarounds", () => {
+rubyTest("renders and executes whitespace-safe CocoaPods path workarounds", () => {
   const rendered = applyIosPodfileWorkarounds(BASE_PODFILE);
   const reactNativePostInstallSource = readFileSync(
     path.join(

@@ -1,0 +1,9 @@
+# Keep text files LF in the working tree on every OS (avoids CRLF warnings and
+# shell/Ruby script breakage on Windows checkouts).
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.tgz binary
+*.zip binary
+*.docx binary
