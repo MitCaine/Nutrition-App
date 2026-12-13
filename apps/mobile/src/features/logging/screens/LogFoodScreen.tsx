@@ -6,8 +6,7 @@ import {
   StyleSheet,
   Text,
   TextInput,
-  View,
-} from "react-native";
+  View,type HostInstance, type TextInputInstance } from "react-native";
 
 import { useFood, useFoodResolvedNutrition } from "../../foods/hooks/useFoods";
 import type { DailyLog, DailyLogUpdateInput } from "../api/types";
@@ -128,13 +127,13 @@ export function LogFoodScreen({ foodId, date, calendarRevision, onCancel, onSave
   const runtime = useNutritionRuntime();
   const theme = useAppTheme();
   const styles = useMemo(() => createStyles(theme), [theme]);
-  const moveHeadingRef = useRef<Text>(null);
-  const headingRef = useRef<Text>(null);
-  const errorRef = useRef<Text>(null);
-  const amountInputRef = useRef<TextInput>(null);
-  const noteInputRef = useRef<TextInput>(null);
-  const moveDateTriggerRef = useRef<View>(null);
-  const saveActionRef = useRef<View>(null);
+  const moveHeadingRef = useRef<HostInstance>(null);
+  const headingRef = useRef<HostInstance>(null);
+  const errorRef = useRef<HostInstance>(null);
+  const amountInputRef = useRef<TextInputInstance>(null);
+  const noteInputRef = useRef<TextInputInstance>(null);
+  const moveDateTriggerRef = useRef<HostInstance>(null);
+  const saveActionRef = useRef<HostInstance>(null);
   const announce = useAccessibilityAnnouncement();
   useAccessibilityScreenFocus({
     active: moveOnly,
@@ -1234,7 +1233,7 @@ function RecoveryOverlapPrompt({
   onCancel: () => void;
   onReview: () => void;
   onStartSeparate: () => void;
-  returnFocusRef: RefObject<View | null>;
+  returnFocusRef: RefObject<HostInstance | null>;
   styles: ReturnType<typeof createStyles>;
 }) {
   const mutation = record.mutation_type === "move" ? "move" : record.mutation_type;

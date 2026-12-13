@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import { StyleSheet, Text, TextInput, View, type StyleProp, type ViewStyle } from "react-native";
+import { StyleSheet, Text, TextInput, View, type StyleProp, type ViewStyle, type HostInstance } from "react-native";
 
 import { useAppTheme } from "../../../app/theme/AppTheme";
 import { AccessibleModal } from "../../../shared/accessibility/AccessibleModal";
@@ -23,7 +23,7 @@ type Props = {
   invalid?: boolean;
   error?: string | null;
   containerStyle?: StyleProp<ViewStyle>;
-  focusRef?: (view: View | null) => void;
+  focusRef?: (view: HostInstance | null) => void;
   onFocus?: () => void;
 };
 
@@ -42,7 +42,7 @@ export function ServingUnitPicker({
 }: Props) {
   const theme = useAppTheme();
   const styles = useMemo(() => createStyles(theme), [theme]);
-  const triggerRef = useRef<View>(null);
+  const triggerRef = useRef<HostInstance>(null);
   const [visible, setVisible] = useState(false);
   const [rememberedCustomUnit, setRememberedCustomUnit] = useState(() =>
     amountUnitCategory(value) === "custom" ? value.trim() : "",
@@ -61,7 +61,7 @@ export function ServingUnitPicker({
     ? `Current unit ${spokenValue}. Opens serving unit choices.`
     : "Opens serving unit choices");
 
-  function assignTrigger(view: View | null) {
+  function assignTrigger(view: HostInstance | null) {
     triggerRef.current = view;
     focusRef?.(view);
   }

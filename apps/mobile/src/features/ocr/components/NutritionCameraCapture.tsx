@@ -1,7 +1,7 @@
 import { CameraView, type CameraCapturedPicture } from "expo-camera";
 import * as FileSystem from "expo-file-system/legacy";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View, type HostInstance } from "react-native";
 
 import { useAppTheme } from "../../../app/theme/AppTheme";
 import { getPreferredBackCameraLensName } from "../../../native/camera/NutritionCamera";
@@ -33,8 +33,8 @@ export function NutritionCameraCapture({
     [],
   );
   const cameraRef = useRef<CameraView>(null);
-  const headingRef = useRef<Text>(null);
-  const errorRef = useRef<Text>(null);
+  const headingRef = useRef<HostInstance>(null);
+  const errorRef = useRef<HostInstance>(null);
   const mounted = useRef(true);
   const [ready, setReady] = useState(false);
   const [capturing, setCapturing] = useState(false);

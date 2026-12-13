@@ -7,8 +7,7 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  View,
-} from "react-native";
+  View,type ScrollViewInstance } from "react-native";
 
 import {
   useAppTheme,
@@ -247,7 +246,7 @@ export function HistoryScreen({
   );
 
   const scrollViewRef =
-    useRef<ScrollView>(null);
+    useRef<ScrollViewInstance>(null);
 
   const range =
     historyRange(session);

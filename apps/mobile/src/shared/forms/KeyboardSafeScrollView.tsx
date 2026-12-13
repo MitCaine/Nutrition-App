@@ -1,9 +1,9 @@
 import { forwardRef, type ReactNode, useCallback, useEffect, useImperativeHandle, useRef } from "react";
-import { Keyboard, ScrollView, TextInput, type KeyboardEvent, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewProps, type View } from "react-native";
+import { Keyboard, ScrollView, type KeyboardEvent, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewProps, type ScrollViewInstance, type TextInputInstance, type HostInstance } from "react-native";
 import { focusAccessibilityElement, type CancelAccessibilityFocus } from "../accessibility/focus";
 import { createFocusTargetRegistry } from "./focusTargets";
 
-export type FocusTargetRegistration = { ref: (input: TextInput | View | null) => void; onFocus: () => void };
+export type FocusTargetRegistration = { ref: (input: TextInputInstance | HostInstance | null) => void; onFocus: () => void };
 
 type Props = Omit<ScrollViewProps, "children"> & {
   children: (registerFocusTarget: (key: string) => FocusTargetRegistration) => ReactNode;
@@ -17,8 +17,8 @@ export const KeyboardSafeScrollView = forwardRef<KeyboardSafeScrollViewHandle, P
   { children, onScroll, scrollEventThrottle, ...props },
   ref,
 ) {
-  const scrollRef = useRef<ScrollView>(null);
-  const targets = useRef(createFocusTargetRegistry<TextInput | View>());
+  const scrollRef = useRef<ScrollViewInstance>(null);
+  const targets = useRef(createFocusTargetRegistry<TextInputInstance | HostInstance>());
   const pendingAccessibilityFocus = useRef<CancelAccessibilityFocus | null>(null);
   const keyboardTop = useRef<number | null>(null);
   const scrollOffset = useRef(0);
@@ -69,7 +69,7 @@ export const KeyboardSafeScrollView = forwardRef<KeyboardSafeScrollViewHandle, P
 
   function registerFocusTarget(key: string) {
     return {
-      ref: (input: TextInput | View | null) => {
+      ref: (input: TextInputInstance | HostInstance | null) => {
         targets.current.assign(key, input);
       },
       onFocus: () => {

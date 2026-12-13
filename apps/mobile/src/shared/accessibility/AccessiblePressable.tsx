@@ -1,12 +1,12 @@
 import { forwardRef, type ComponentProps } from "react";
-import { Pressable, StyleSheet, type View } from "react-native";
+import { Pressable, StyleSheet, type HostInstance } from "react-native";
 
 type Props = ComponentProps<typeof Pressable> & {
   busy?: boolean;
 };
 
 /** Shared 44-point action target with consistent role, state, and duplicate-activation blocking. */
-export const AccessiblePressable = forwardRef<View, Props>(function AccessiblePressable(
+export const AccessiblePressable = forwardRef<HostInstance, Props>(function AccessiblePressable(
   { accessibilityRole = "button", accessibilityState, busy, disabled = false, onPress, style, ...props },
   ref,
 ) {

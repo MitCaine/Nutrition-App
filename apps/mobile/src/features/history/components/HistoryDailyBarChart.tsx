@@ -7,8 +7,7 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  View,
-} from "react-native";
+  View,type ScrollViewInstance } from "react-native";
 import Svg, {
   Line,
   Rect,
@@ -363,7 +362,7 @@ export function HistoryDailyBarChart({
     );
 
   const scrollViewRef =
-    useRef<ScrollView>(null);
+    useRef<ScrollViewInstance>(null);
 
   const scrollOffsetRef =
     useRef(0);

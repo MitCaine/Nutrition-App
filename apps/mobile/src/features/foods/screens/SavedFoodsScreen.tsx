@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type ScrollViewInstance } from "react-native";
 import { isRuntimeError } from "../../../runtime/RuntimeError";
 
 import { useFavoriteFoods, useRecentFoods, useSavedFoods } from "../hooks/useFoods";
@@ -43,7 +43,7 @@ export function SavedFoodsScreen({ onCreate, onOpenFood, onOpenUsdaPreview, quer
   const favorites = useFavoriteFoods();
   const recent = useRecentFoods();
   const usda = useUsdaSearch(searchQuery);
-  const resultsRef = useRef<ScrollView>(null);
+  const resultsRef = useRef<ScrollViewInstance>(null);
   const restoredRef = useRef(false);
   const usdaErrorCode = isRuntimeError(usda.error) ? usda.error.code ?? null : null;
   const usdaMessage = usdaSearchMessage({

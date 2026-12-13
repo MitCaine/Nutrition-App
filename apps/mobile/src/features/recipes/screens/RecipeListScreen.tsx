@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type ScrollViewInstance } from "react-native";
 
 import type { RecentFood } from "../../foods/api/types";
 import { useRecentFoods } from "../../foods/hooks/useFoods";
@@ -73,7 +73,7 @@ export function RecipeListScreen({ query, setQuery, onCreate, onOpenRecipe, mess
     () => recentRecipeRows(recipes.data, recentFoods.data, query),
     [query, recentFoods.data, recipes.data],
   );
-  const listRef = useRef<ScrollView>(null);
+  const listRef = useRef<ScrollViewInstance>(null);
   const restoredRef = useRef(false);
 
   useEffect(() => {

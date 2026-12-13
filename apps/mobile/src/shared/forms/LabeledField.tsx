@@ -7,8 +7,7 @@ import {
   type StyleProp,
   type TextInputProps,
   type TextStyle,
-  type ViewStyle,
-} from "react-native";
+  type ViewStyle,type TextInputInstance } from "react-native";
 
 import { useAppTheme } from "../../app/theme/AppTheme";
 
@@ -28,7 +27,7 @@ type Props = Omit<TextInputProps, "style"> & {
 };
 
 /** Persistent visible label and native association for Epic 1 text fields. */
-export const LabeledField = forwardRef<TextInput, Props>(function LabeledField(
+export const LabeledField = forwardRef<TextInputInstance, Props>(function LabeledField(
   {
     label,
     validationTarget,

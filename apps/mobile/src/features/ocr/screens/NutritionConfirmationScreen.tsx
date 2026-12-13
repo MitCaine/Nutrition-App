@@ -1,6 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { StyleSheet, Text, TextInput, View } from "react-native";
+import { StyleSheet, Text, View, type HostInstance, type TextInputInstance } from "react-native";
 
 import { useAppTheme } from "../../../app/theme/AppTheme";
 import { createClientRequestId } from "../../logging/utils/clientRequestId";
@@ -115,11 +115,11 @@ export function NutritionConfirmationScreen({
   const successClaimedRef = useRef(false);
   const intentRef = useRef<ConfirmationIntent | null>(null);
   const scrollRef = useRef<KeyboardSafeScrollViewHandle>(null);
-  const headingRef = useRef<Text>(null);
-  const errorRef = useRef<Text>(null);
-  const reviewTriggerRef = useRef<View>(null);
-  const reviewFieldRef = useRef<TextInput>(null);
-  const reviewHeadingRef = useRef<Text>(null);
+  const headingRef = useRef<HostInstance>(null);
+  const errorRef = useRef<HostInstance>(null);
+  const reviewTriggerRef = useRef<HostInstance>(null);
+  const reviewFieldRef = useRef<TextInputInstance>(null);
+  const reviewHeadingRef = useRef<HostInstance>(null);
   const reviewModalPresentedRef = useRef(false);
   const reviewFocusedItemKeyRef = useRef<string | null>(null);
   const reviewTransitionFocusCancelRef = useRef<CancelAccessibilityFocus | null>(null);

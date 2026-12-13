@@ -27,7 +27,7 @@ Current version: **2.2.2** ([releases](https://github.com/MitCaine/Nutrition-App
 
 | Area | Technology |
 | --- | --- |
-| App | React Native 0.86, Expo 57, TypeScript, TanStack Query, Zod |
+| App | React Native 0.88, Expo SDK 58, TypeScript, TanStack Query, Zod |
 | Data | On-device SQLite (`expo-sqlite`) with a schema-version migration engine |
 | OCR | Swift Expo module using Apple Vision |
 | Nutrition data | USDA FoodData Central (personal API key stored on device) |

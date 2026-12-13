@@ -1,5 +1,5 @@
 import { useMemo, useRef } from "react";
-import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { ScrollView, StyleSheet, Text, TextInput, View, type HostInstance } from "react-native";
 import { useAppTheme } from "../../../app/theme/AppTheme";
 import { isRuntimeError } from "../../../runtime/RuntimeError";
 import { AccessiblePressable } from "../../../shared/accessibility/AccessiblePressable";
@@ -18,7 +18,7 @@ type Props = {
 
 export function UsdaSearchScreen({ query, setQuery, onBack, onOpenPreview }: Props) {
   const theme = useAppTheme(); const styles = useMemo(() => createStyles(theme), [theme]);
-  const headingRef = useRef<Text>(null);
+  const headingRef = useRef<HostInstance>(null);
   const results = useUsdaSearch(query);
   const message = usdaSearchMessage({
     query,
