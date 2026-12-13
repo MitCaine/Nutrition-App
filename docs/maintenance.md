@@ -32,9 +32,13 @@ purpose, one at a time, and test them on the phone.
   fingerprint's `^10.2.6` request onto it. Remove the override once that caller asks for a patched
   version itself.
 - `glob` 14.0.6 is pinned at the root; Expo's callers request `^14.0.3`, which it satisfies.
-- Jest 29 still installs its own `glob` 7 / `minimatch` 3 copies; that only goes away with a Jest
-  major upgrade. Dependabot alert #57 for that `glob` 7 was dismissed: the advisory's code path only
-  exists in glob 9+.
+- Jest is on 30. `@react-native/jest-preset` (even its latest release) still asks for Jest 29's
+  `babel-jest`, `jest-environment-node` and `@jest/create-cache-key-function`; the
+  `@react-native/jest-preset` override moves those onto the Jest 30 versions installed at the root.
+  Remove it once the preset depends on Jest 30 itself.
+- `glob@^10.0.0` (from `test-exclude`) and `glob@^13.0.0` (from Jest 30) are overridden onto the
+  patched root `glob` 14.0.6, which keeps the same API. The tree then has one `glob` and one
+  `minimatch`.
 - `css-what` is overridden to 8.1.0 for `react-native-svg` → `css-select` 5 (which asks for `^6.1.0`).
   The app doesn't use `SvgCss`. Remove the override once `css-select` accepts a patched version.
 
