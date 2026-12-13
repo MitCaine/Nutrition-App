@@ -881,6 +881,14 @@ test(
       /^nutrition-backup-.*-v1\.nutritionbackup$/,
     );
 
+    // Only the exported copy is compacted, never the live database.
+    expect(
+      mockDatabases.get(artifact.fileName)?.execAsync,
+    ).toHaveBeenCalledWith("VACUUM");
+    expect(
+      mockDatabases.get(ACTIVE_DATABASE)?.execAsync,
+    ).not.toHaveBeenCalledWith("VACUUM");
+
     expect(
       mockValidate,
     ).toHaveBeenCalledWith(

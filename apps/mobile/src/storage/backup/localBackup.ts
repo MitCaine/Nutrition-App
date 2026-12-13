@@ -285,6 +285,9 @@ Promise<LocalBackupArtifact> {
       destination,
       NUTRITION_BACKUP_APPLICATION_ID,
     );
+    // Drop free pages left by deletions so the exported file is as small as
+    // its data. Only the export copy is compacted; the live database is not.
+    await destination.execAsync("VACUUM");
 
     const summary =
       await validateLocalBackupDatabase(
