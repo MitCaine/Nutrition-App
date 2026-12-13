@@ -85,6 +85,21 @@ A Release build bundles the JavaScript, so it needs no Metro server after instal
 JS/TS against an installed development build, run `npx expo start --dev-client --host lan` instead.
 Reinstalling over the existing app keeps its on-device SQLite data. Uninstalling the app deletes it.
 
+## Releasing a version
+
+Versions follow semver: patch for fixes, security updates and small performance work; minor for new
+features; major for breaking data or platform changes. The version is set in these places, which must
+agree:
+
+- `VERSION`
+- `apps/mobile/package.json` and `apps/mobile/package-lock.json` (`npm version <x.y.z> --no-git-tag-version`)
+- `apps/mobile/app.json` (`expo.version`)
+- `apps/backend/pyproject.toml` and `apps/backend/app/main.py` (parked, kept in step)
+- "Current version" in the README
+
+Merge the bump PR, then tag and publish from `main`:
+`gh release create vX.Y.Z --target main --title "Nutrition App X.Y.Z" --notes "..."`.
+
 ## Parked components
 
 These are kept in the repo for possible future use but are not part of the current app:
