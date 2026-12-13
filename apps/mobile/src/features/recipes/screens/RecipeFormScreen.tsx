@@ -69,6 +69,10 @@ export function RecipeFormScreen({
   const theme = useAppTheme();
   const styles = useMemo(() => createStyles(theme), [theme]);
   const mutations = useRecipeMutations();
+  // Async handlers read the latest draft through this ref so edits made while
+  // a request is in flight are not overwritten by a pre-await snapshot.
+  const latestDraftRef = useRef(draft);
+  latestDraftRef.current = draft;
   const [error, setError] = useState<string | null>(null);
   const [customServingForms, setCustomServingForms] = useState<Record<string, CustomServingForm>>({});
   const [expandedCustomServingForms, setExpandedCustomServingForms] =
@@ -132,9 +136,10 @@ export function RecipeFormScreen({
   }
 
   function updateIngredient(localId: string, patch: Partial<DraftIngredient>) {
+    const current = latestDraftRef.current;
     setDraft({
-      ...draft,
-      ingredients: draft.ingredients.map((ingredient) =>
+      ...current,
+      ingredients: current.ingredients.map((ingredient) =>
         ingredient.localId === localId ? { ...ingredient, ...patch } : ingredient,
       ),
     });
@@ -158,7 +163,7 @@ export function RecipeFormScreen({
         ...servingPayload,
         client_request_id: intent.requestId,
       });
-      const serving = food.serving_definitions.find((item) => isMatchingCreatedServing(item, servingPayload));
+      const serving = findCreatedServing(ingredient.food.serving_definitions, food.serving_definitions, servingPayload);
       updateIngredient(ingredient.localId, {
         food,
         amountUnit: "serving",
@@ -407,10 +412,24 @@ function emptyCustomServingForm(): CustomServingForm {
   return { quantity: "1", unit: "", gramWeightPerUnit: "", customLabel: "", useCustomLabel: false };
 }
 
+/** Prefer the serving id that did not exist before the create; fall back to a
+ * field match only when that is ambiguous (for example an idempotent replay). */
+export function findCreatedServing(
+  before: readonly ServingDefinition[],
+  after: readonly ServingDefinition[],
+  input: ServingDefinitionInput,
+): ServingDefinition | undefined {
+  const previousIds = new Set(before.map((serving) => serving.id));
+  const added = after.filter((serving) => !previousIds.has(serving.id));
+  if (added.length === 1) return added[0];
+  const candidates = added.length > 0 ? added : after;
+  return candidates.find((serving) => isMatchingCreatedServing(serving, input));
+}
+
 function isMatchingCreatedServing(serving: ServingDefinition, input: ServingDefinitionInput) {
   return (
     serving.label === input.label.trim() &&
-    serving.quantity === Number(input.quantity).toFixed(6) &&
+    Number(serving.quantity) === Number(input.quantity) &&
     serving.unit === input.unit.trim().toLowerCase()
   );
 }

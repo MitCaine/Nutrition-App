@@ -1,6 +1,6 @@
 import type { Food, ServingDefinition, ServingDefinitionInput } from "../../foods/api/types";
 import { defaultServing } from "../../foods/utils/foodDisplay";
-import { generatedAmountLabel, normalizedAmountUnit } from "../../foods/utils/amountForm";
+import { generatedAmountLabel, normalizeServingQuantityInput, normalizedAmountUnit } from "../../foods/utils/amountForm";
 import { formatAmountWithUnit, formatDisplayNumber } from "../../../shared/nutrition/display";
 import type { Recipe, RecipeIngredientInput, RecipeMutationInput } from "../api/types";
 import {
@@ -331,7 +331,9 @@ export function formatLegacyCookedWeight(value: LegacyCookedWeight): string {
 }
 
 export function buildCustomServingDefinition(draft: CustomServingDraft): ServingDefinitionInput | null {
-  const quantity = draft.quantity.trim();
+  const quantityText = draft.quantity.trim().replace(/\s+/g, " ");
+  // Accept the same fraction forms ("1/2", "1 1/2") as the Food serving editor.
+  const quantity = normalizeServingQuantityInput(quantityText) ?? quantityText;
   const rawUnit = draft.unit.trim();
   const gramWeightPerUnit = draft.gramWeightPerUnit.trim();
   // The Recipe form asks for one unit's weight, while the persisted serving
@@ -347,7 +349,7 @@ export function buildCustomServingDefinition(draft: CustomServingDraft): Serving
     return null;
   }
   const unit = normalizedAmountUnit(rawUnit) ?? rawUnit.toLowerCase().replace(/\s+/g, " ");
-  const automaticLabel = generatedAmountLabel(quantity, unit);
+  const automaticLabel = generatedAmountLabel(quantityText, unit);
   const label = draft.useCustomLabel ? draft.customLabel.trim() : automaticLabel;
   if (!label) {
     return null;

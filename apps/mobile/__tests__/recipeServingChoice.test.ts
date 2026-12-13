@@ -294,3 +294,15 @@ test("Recipe draft refuses ambiguous serving successors instead of substituting 
 
   expect(reconciled.ingredients[0]!.servingDefinitionId).toBeNull();
 });
+
+test("custom Recipe servings accept the same fraction quantities as Food servings", () => {
+  const definition = buildCustomServingDefinition({
+    quantity: "1 1/2",
+    unit: "cup",
+    gramWeightPerUnit: "120",
+    customLabel: "",
+    useCustomLabel: false,
+  });
+  expect(definition).toMatchObject({ quantity: "1.5", unit: "cup", label: "1 1/2 cup" });
+  expect(Number(definition?.gram_weight)).toBe(180);
+});
