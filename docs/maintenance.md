@@ -25,7 +25,7 @@ purpose, one at a time, and test them on the phone.
 - `deepmerge` is installed from `apps/mobile/vendor/security/deepmerge/patched.tgz`, a
   prototype-pollution fix applied to the upstream 4.3.1 release (`security.patch` and
   `provenance.json` alongside it). Drop it once an upstream release includes the fix.
-- `minimatch` 11.0.8 is pinned at the root, and the `minimatch@10.2.6` override moves Expo
+- `minimatch` 11.0.10 is pinned at the root, and the `minimatch@10.2.6` override moves Expo
   fingerprint's `^10.2.6` request onto it. Remove the override once that caller asks for a patched
   version itself.
 - `glob` 14.0.6 is pinned at the root; Expo's callers request `^14.0.3`, which it satisfies.
