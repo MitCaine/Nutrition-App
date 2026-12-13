@@ -719,7 +719,7 @@ export class LocalUsdaRuntime implements UsdaRuntime {
     route: UsdaRoute,
   ): Promise<unknown> {
     const credential = await this.credential(operation);
-    const query = Object.entries({ ...params, api_key: credential })
+    const query = Object.entries(params)
       .map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`)
       .join("&");
     const controller = typeof AbortController === "function" ? new AbortController() : null;
@@ -732,7 +732,8 @@ export class LocalUsdaRuntime implements UsdaRuntime {
     try {
       response = await this.fetchImpl(`${this.baseUrl}${path}?${query}`, {
         method: "GET",
-        headers: { Accept: "application/json" },
+        // FoodData Central accepts the key as a header, which keeps it out of URLs and logs.
+        headers: { Accept: "application/json", "X-Api-Key": credential },
         ...(controller ? { signal: controller.signal } : {}),
       });
     } catch {

@@ -415,3 +415,16 @@ describe("E2-06 local USDA gateway", () => {
     expect(invalidImportFoods.importExternal).not.toHaveBeenCalled();
   });
 });
+
+test("sends the USDA key as a header, never in the request URL", async () => {
+  const fetchImpl = jest.fn().mockResolvedValue(response({ foods: [], totalHits: 0 }));
+  const runtime = createLocalUsdaRuntime(foodsDouble(), {
+    credentialProvider: () => "personal-test-key",
+    fetchImpl,
+  });
+  await runtime.search("oats");
+  const [url, init] = fetchImpl.mock.calls[0];
+  expect(url).not.toContain("personal-test-key");
+  expect(url).not.toContain("api_key");
+  expect(init.headers).toMatchObject({ "X-Api-Key": "personal-test-key" });
+});

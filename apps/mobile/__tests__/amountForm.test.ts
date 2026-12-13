@@ -268,3 +268,13 @@ test("unknown-weight amounts cannot qualify as nutrient-scaling defaults", () =>
   expect(amountHasKnownGramWeight({ gram_weight: "0" })).toBe(false);
   expect(DEFAULT_AMOUNT_WEIGHT_MESSAGE).toBe("Add an equivalent weight before setting this as the default amount.");
 });
+
+test("tiny positive quantities that round to zero are rejected, not stored as zero", () => {
+  expect(normalizeServingQuantityInput("0.0000000001")).toBeNull();
+  expect(normalizeServingQuantityInput("1/99999999999")).toBeNull();
+});
+
+test("quantities just below a whole number display as that whole number", () => {
+  expect(formatServingQuantityForDisplay("2.9996")).toBe("3");
+  expect(formatServingQuantityForDisplay("0.9995")).toBe("1");
+});

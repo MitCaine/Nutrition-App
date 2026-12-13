@@ -151,6 +151,7 @@ function commonFractionLabel(numeric: number): string | null {
   const whole = Math.floor(numeric);
   const fractional = numeric - whole;
   if (fractional <= COMMON_FRACTION_TOLERANCE) return String(whole);
+  if (1 - fractional <= COMMON_FRACTION_TOLERANCE) return String(whole + 1);
 
   const match = closestCommonFraction(fractional);
   if (match) {
@@ -649,6 +650,7 @@ function formatScaledDecimal(value: bigint, maxFractionDigits = 6): string {
 function normalizedPositiveNumber(value: number): string | null {
   if (!Number.isFinite(value) || value <= 0) return null;
   const rounded = Math.round(value * QUANTITY_SCALE) / QUANTITY_SCALE;
+  if (!(rounded > 0)) return null;
   return rounded.toFixed(9).replace(/0+$/, "").replace(/\.$/, "");
 }
 
