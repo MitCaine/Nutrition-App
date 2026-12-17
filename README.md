@@ -8,7 +8,7 @@ The app is in maintenance mode: it runs on one iPhone (17 Pro Max), and ongoing 
 patching dependency vulnerabilities reported by Dependabot.
 See the **[maintenance guide](docs/maintenance.md)**.
 
-Current version: **2.3.0** ([releases](https://github.com/MitCaine/Nutrition-App/releases)).
+Current version: **2.3.1** ([releases](https://github.com/MitCaine/Nutrition-App/releases)).
 
 ## What the app does
 
