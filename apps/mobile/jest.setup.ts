@@ -22,6 +22,6 @@ jest.mock("expo-crypto", () => ({
   }),
 }));
 
-jest.mock("expo-modules-core", () => ({
+jest.mock("expo", () => ({
   requireOptionalNativeModule: jest.fn(() => null),
 }));
