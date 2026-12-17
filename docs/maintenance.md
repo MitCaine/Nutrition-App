@@ -54,7 +54,16 @@ purpose, one at a time, and test them on the phone.
   not rot.
 
 `.github/workflows/ios-native.yml` is manual (**Actions → iOS native build → Run workflow**) and
-builds the app for the iOS simulator on macOS.
+builds the app for the iOS simulator on macOS. GitHub's macOS runners are sometimes unavailable; a
+run that is cancelled without starting tested nothing. The same check on a Mac, from a fresh clone
+of the branch in `apps/mobile`:
+
+```bash
+export EXPO_PUBLIC_NUTRITION_DATA_AUTHORITY=local EXPO_PUBLIC_NUTRITION_DEPLOYMENT_MODE=test
+npm ci && npx expo-doctor && npm exec -- expo prebuild --clean --platform ios
+xcodebuild -workspace ios/NutritionApp.xcworkspace -scheme NutritionApp -configuration Debug \
+  -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+```
 
 ## Running checks locally
 
@@ -76,7 +85,19 @@ isn't installed (typical on Windows) and always runs in CI. Local Jest runs use 
 
 ## Installing on the iPhone
 
-Building needs a Mac with Xcode. From `apps/mobile`:
+The usual route is the owner's **Refresh Nutrition App** launcher on the Mac. It runs a private
+`refresh.sh` (kept outside this repo because it holds the device and signing team IDs) that builds
+the **latest published GitHub release**, not `main`, in a throwaway checkout and installs it on the
+phone. So a fix reaches the phone only after it is released. Before building, it requires:
+
+- Node matching `.nvmrc`;
+- `expo install --check` to pass, except that patch-only differences (e.g. 58.1.3 vs 58.1.4) are
+  logged as warnings;
+- Expo Doctor's other checks to pass (for example, no `expo-modules-core` as a direct dependency).
+
+Its log is `~/Library/Logs/NutritionApp-refresh.log`.
+
+To build by hand instead (needs a Mac with Xcode), from `apps/mobile`:
 
 ```bash
 export EXPO_PUBLIC_NUTRITION_DATA_AUTHORITY=local
@@ -101,7 +122,8 @@ agree:
 - `apps/backend/pyproject.toml` and `apps/backend/app/main.py` (parked, kept in step)
 - "Current version" in the README
 
-Merge the bump PR, then tag and publish from `main`:
+Before releasing, `npx expo-doctor` should pass in `apps/mobile`, or the phone refresh will refuse the
+release. Merge the bump PR, then tag and publish from `main`:
 `gh release create vX.Y.Z --target main --title "Nutrition App X.Y.Z" --notes "..."`.
 
 ## Parked components
