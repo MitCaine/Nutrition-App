@@ -31,8 +31,8 @@ purpose, one at a time, and test them on the phone.
 - `minimatch` 11.0.10 is pinned at the root, and the `minimatch@10.2.6` override moves Expo
   fingerprint's `^10.2.6` request onto it. Remove the override once that caller asks for a patched
   version itself.
-- `expo-modules-core` is a direct dependency (at the version `expo` bundles) because the native
-  OCR and camera wrappers import it; SDK 58 stopped hoisting it.
+- Don't add `expo-modules-core` as a dependency (Expo Doctor rejects it). The native OCR and camera
+  wrappers import `requireOptionalNativeModule` from `expo`, which re-exports it.
 - `glob` 14.0.6 is pinned at the root; Expo's callers request `^14.0.3`, which it satisfies.
 - Jest is on 30. `@react-native/jest-preset` (even its latest release) still asks for Jest 29's
   `babel-jest`, `jest-environment-node` and `@jest/create-cache-key-function`; the

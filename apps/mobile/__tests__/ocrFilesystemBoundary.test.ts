@@ -20,7 +20,9 @@ function installedApi(relative: string): Record<string, unknown> {
     if (name === "./ExponentFileSystem") return { default: { deleteAsync: (...args: unknown[]) => mockNativeDelete(...args) }, __esModule: true };
     if (name === "./FileSystem") return installedApi("src/legacy/FileSystem.ts");
     if (name === "./FileSystem.types") return installedApi("src/legacy/FileSystem.types.ts");
-    if (name === "expo-modules-core" || name === "react-native") return require(name);
+    // The app reaches expo-modules-core through expo, which jest.setup.ts mocks.
+    if (name === "expo-modules-core") return require("expo");
+    if (name === "react-native") return require(name);
     throw new Error(`Unexpected installed filesystem import: ${name}`);
   };
   new Function("module", "exports", "require", code)(module, module.exports, apiRequire);
